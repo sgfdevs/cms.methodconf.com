@@ -4,6 +4,8 @@ The Umbraco CMS and public API for [MethodConf](https://www.methodconf.com/).
 
 ## Local Development
 
+Install the [.NET 11 SDK](https://dotnet.microsoft.com/download/dotnet/11.0) and Docker.
+
 1. Copy `.env.example` to `.env` and configure the required values.
 2. Start local S3 media storage:
 

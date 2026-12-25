@@ -1,4 +1,4 @@
-FROM mcr.microsoft.com/dotnet/sdk:10.0 AS publish
+FROM mcr.microsoft.com/dotnet/sdk:11.0 AS publish
 ARG TARGETARCH
 WORKDIR /src
 COPY src/MethodConf.Cms/MethodConf.Cms.csproj src/MethodConf.Cms/
@@ -12,7 +12,7 @@ RUN dotnet publish src/MethodConf.Cms/MethodConf.Cms.csproj -c Release --no-rest
         /home/app/.aspnet/DataProtection-Keys \
     && touch /app/publish/umbraco/Data/Umbraco.sqlite.db
 
-FROM mcr.microsoft.com/dotnet/aspnet:10.0-noble-chiseled-extra AS final
+FROM mcr.microsoft.com/dotnet/aspnet:11.0-resolute-chiseled-extra AS final
 ENV ASPNETCORE_HTTP_PORTS=8080
 WORKDIR /app
 COPY --from=publish --chown=$APP_UID:$APP_UID /app/publish .
