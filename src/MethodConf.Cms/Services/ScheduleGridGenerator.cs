@@ -18,14 +18,10 @@ public class ScheduleGridGenerator : IScheduleGridGenerator
         var topLevelSessions = schedule.OfType<SessionItem>().ToArray();
 
         var allSessions = schedule
-            .SelectMany(item =>
+            .SelectMany(item => item switch
             {
-                return item switch
-                {
-                    SessionItem session => [session],
-                    TrackItem track => track.Sessions,
-                    _ => []
-                };
+                SessionItem session => [session],
+                TrackItem track => track.Sessions
             })
             .OrderBy(session => session.Start)
             .ToArray();

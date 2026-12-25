@@ -1,7 +1,6 @@
 namespace MethodConf.Cms.Domain;
 
-
-public abstract class ScheduleItem;
+public closed class ScheduleItem;
 
 public class TrackItem : ScheduleItem
 {
